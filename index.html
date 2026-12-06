@@ -106,6 +106,23 @@
       --shadow: 0 26px 70px rgba(22, 26, 38, 0.22);
     }
 
+    /* === PERFORMANCE MODE: All animations and transitions disabled === */
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+      filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+      text-shadow: none !important;
+    }
+
+    /* Box sizing */
     *,
     *::before,
     *::after {
@@ -2688,354 +2705,9 @@
       text-align: center;
     }
 
-    /* Startup loader */
+    /* Boot screen removed */
     .boot-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 300;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 28% 18%, var(--glow-a), transparent 46%),
-        radial-gradient(circle at 76% 84%, var(--glow-b), transparent 48%),
-        var(--bg);
-      opacity: 1;
-      transition: opacity 240ms ease;
-    }
-
-    .boot-screen.is-done {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .boot-grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(var(--grid-line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-      background-size: 46px 46px;
-      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 0%, transparent 72%);
-      mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 0%, transparent 72%);
-      opacity: 0.8;
-      pointer-events: none;
-    }
-
-    .boot-glow {
-      position: absolute;
-      width: min(560px, 90vw);
-      height: min(560px, 90vw);
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--glow-a), transparent 68%);
-      filter: blur(40px);
-      animation: glowPulse 6s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    .boot-panel {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: min(346px, calc(100vw - 40px));
-      padding: 30px 30px 24px;
-      border: 1px solid var(--line-strong);
-      border-radius: 18px;
-      background: linear-gradient(160deg, rgba(18, 23, 34, 0.92), rgba(8, 11, 18, 0.96));
-      box-shadow:
-        0 30px 80px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.05),
-        0 0 0 1px rgba(139, 124, 255, 0.06);
-      overflow: hidden;
-      -webkit-backdrop-filter: blur(16px);
-      backdrop-filter: blur(16px);
-      animation: bootPanelIn 520ms var(--ease-out) both;
-    }
-
-    html[data-theme="light"] .boot-panel {
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(244, 246, 252, 0.96));
-      box-shadow:
-        0 30px 80px rgba(32, 42, 64, 0.22),
-        inset 0 1px 0 #fff,
-        0 0 0 1px rgba(139, 124, 255, 0.05);
-    }
-
-    .boot-corner {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border-color: var(--accent);
-      opacity: 0.55;
-      pointer-events: none;
-    }
-
-    .boot-corner-tl {
-      top: 8px;
-      left: 8px;
-      border-top: 1.5px solid;
-      border-left: 1.5px solid;
-      border-top-left-radius: 4px;
-    }
-
-    .boot-corner-tr {
-      top: 8px;
-      right: 8px;
-      border-top: 1.5px solid;
-      border-right: 1.5px solid;
-      border-top-right-radius: 4px;
-    }
-
-    .boot-corner-bl {
-      bottom: 8px;
-      left: 8px;
-      border-bottom: 1.5px solid;
-      border-left: 1.5px solid;
-      border-bottom-left-radius: 4px;
-    }
-
-    .boot-corner-br {
-      bottom: 8px;
-      right: 8px;
-      border-bottom: 1.5px solid;
-      border-right: 1.5px solid;
-      border-bottom-right-radius: 4px;
-    }
-
-    .boot-scan {
-      position: absolute;
-      left: 12%;
-      right: 12%;
-      top: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--accent-2), transparent);
-      opacity: 0;
-      animation: bootScan 2.6s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    .boot-orbit {
-      position: relative;
-      width: 96px;
-      height: 96px;
-      display: grid;
-      place-items: center;
-    }
-
-    .boot-ring {
-      position: absolute;
-      border-radius: 50%;
-    }
-
-    .boot-ring-a {
-      inset: 0;
-      border: 1px solid var(--line-strong);
-      border-top-color: var(--accent);
-      border-right-color: var(--accent-2);
-      animation: spin 5.5s linear infinite;
-    }
-
-    .boot-ring-b {
-      inset: 10px;
-      border: 1px dashed var(--line-strong);
-      border-bottom-color: var(--accent-2);
-      animation: spin 8s linear infinite reverse;
-    }
-
-    .boot-ring-c {
-      inset: 22px;
-      border: 1px solid var(--accent-soft);
-      box-shadow: inset 0 0 18px var(--accent-softer);
-    }
-
-    .boot-spark {
-      position: absolute;
-      inset: 0;
-      animation: spin 5.5s linear infinite;
-    }
-
-    .boot-spark::after {
-      content: "";
-      position: absolute;
-      top: -2.5px;
-      left: 50%;
-      width: 5px;
-      height: 5px;
-      margin-left: -2.5px;
-      border-radius: 50%;
-      background: var(--signal);
-      box-shadow: 0 0 10px var(--signal), 0 0 18px var(--accent-2);
-    }
-
-    .boot-logo {
-      position: relative;
-      z-index: 1;
-      width: 46px;
-      height: 46px;
-      display: grid;
-      place-items: center;
-      border-radius: 13px;
-      background: var(--btn-grad);
-      background-size: 180% 180%;
-      color: #fff;
-      box-shadow: 0 10px 28px rgba(74, 60, 190, 0.45), 0 0 24px var(--glow-a);
-      animation: brandFlow 8s ease-in-out infinite alternate, floatY 4.5s ease-in-out infinite;
-    }
-
-    .boot-name {
-      margin-top: 16px;
-      font-size: 15px;
-      font-weight: 650;
-      letter-spacing: -0.01em;
-    }
-
-    .boot-name b {
-      color: var(--accent);
-      font-weight: 650;
-    }
-
-    .boot-sub {
-      margin-top: 3px;
-      color: var(--faint);
-      font-family: var(--mono);
-      font-size: 8px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-    }
-
-    .boot-bar {
-      position: relative;
-      width: 100%;
-      height: 3px;
-      margin-top: 20px;
-      border-radius: 999px;
-      background: var(--line);
-      overflow: hidden;
-    }
-
-    .boot-bar span {
-      display: block;
-      width: 0;
-      height: 100%;
-      border-radius: inherit;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 12px var(--accent-2);
-      transition: width 320ms cubic-bezier(0.25, 0.8, 0.35, 1);
-    }
-
-    .boot-bar-sheen {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: -42%;
-      width: 42%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
-      animation: bootSheen 1.8s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    .boot-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      width: 100%;
-      margin-top: 9px;
-    }
-
-    .boot-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      min-width: 0;
-      color: var(--faint);
-      font-family: var(--mono);
-      font-size: 9px;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .boot-caret {
-      flex: 0 0 auto;
-      width: 5px;
-      height: 10px;
-      background: var(--accent-2);
-      opacity: 0.8;
-      animation: blink 1.1s steps(1) infinite;
-    }
-
-    .boot-percent {
-      flex: 0 0 auto;
-      color: var(--accent-2);
-      font-family: var(--mono);
-      font-size: 10px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .boot-log {
-      display: grid;
-      gap: 6px;
-      width: 100%;
-      margin-top: 17px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-      text-align: left;
-    }
-
-    .boot-log-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--faint);
-      font-family: var(--mono);
-      font-size: 8.5px;
-      letter-spacing: 0.05em;
-      opacity: 0.38;
-      transition: opacity 300ms ease, color 300ms ease;
-    }
-
-    .boot-log-row i {
-      flex: 0 0 auto;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--line-strong);
-      transition: background-color 300ms ease, box-shadow 300ms ease;
-    }
-
-    .boot-log-row b {
-      font-weight: 500;
-    }
-
-    .boot-log-row.is-done {
-      opacity: 1;
-      color: var(--muted);
-    }
-
-    .boot-log-row.is-done i {
-      background: var(--signal);
-      box-shadow: 0 0 8px rgba(111, 247, 207, 0.6);
-    }
-
-    .boot-tag {
-      position: absolute;
-      left: 50%;
-      bottom: 24px;
-      transform: translateX(-50%);
-      color: var(--faint);
-      font-family: var(--mono);
-      font-size: 8px;
-      letter-spacing: 0.3em;
-      opacity: 0.5;
-    }
-
-    .boot-noscript {
-      margin: 14px 0 0;
-      color: var(--muted);
-      font-size: 12px;
-      text-align: center;
+      display: none !important;
     }
 
     /* Toast */
@@ -3839,9 +3511,8 @@
       }
     }
 
-    /* Low graphics mode */
-    html.low-graphics {
-      --bg: #080a0f;
+    /* Performance mode only */
+    :root {
       --bg-2: #080a0f;
       --surface: #10141b;
       --surface-2: #151a22;
@@ -3864,241 +3535,170 @@
       scroll-behavior: auto;
     }
 
-    html.low-graphics[data-theme="light"] {
-      --bg: #f2f4f8;
-      --bg-2: #f2f4f8;
+    html[data-theme="light"] {
+      --bg: #eef0f6;
+      --bg-2: #e8f3f5;
       --surface: #ffffff;
-      --surface-2: #f6f7fa;
-      --surface-glass: #ffffff;
-      --panel-bg: #ffffff;
-      --topbar-bg: #f2f4f8;
-      --banner: #1c2230;
-      --btn-grad: #5548cf;
-      --gradient: #5a4ed1;
-      --glow-a: transparent;
-      --glow-b: transparent;
-      --glow-c: transparent;
-      --grid-line: transparent;
-      --scanline: transparent;
-      --spot: transparent;
-      --vignette: transparent;
-      --shadow: none;
-      --shadow-soft: none;
-      --shadow-lift: none;
-      scroll-behavior: auto;
+      --surface-2: #f5f6fa;
+      --surface-glass: rgba(255, 255, 255, 0.8);
+      --panel-bg: linear-gradient(158deg, rgba(255, 255, 255, 0.94), rgba(247, 248, 252, 0.9));
+      --topbar-bg: rgba(238, 240, 246, 0.76);
+      --ink: #15161d;
+      --muted: #565b69;
+      --faint: #83889a;
+      --line: #dfe2ea;
+      --line-strong: #c9cedb;
+      --accent: #5a4ed1;
+      --accent-strong: #4b40b8;
+      --accent-2: #0b8f9f;
+      --accent-3: #3667d6;
+      --accent-soft: rgba(90, 78, 209, 0.09);
+      --accent-softer: rgba(90, 78, 209, 0.045);
+      --signal: #0a9f78;
+      --on-accent: #ffffff;
+      --gradient: linear-gradient(105deg, #4b40b8 0%, #6a54e8 46%, #0b8f9f 100%);
+      --btn-grad: linear-gradient(135deg, #5548cf 0%, #6d5ae8 52%, #0b8f9f 100%);
+      --danger: #bb3b51;
+      --danger-soft: rgba(187, 59, 81, 0.08);
+      --warning: #93610f;
+      --warning-soft: rgba(147, 97, 15, 0.08);
+      --glow-a: rgba(112, 92, 246, 0.18);
+      --glow-b: rgba(11, 143, 159, 0.12);
+      --glow-c: rgba(59, 102, 214, 0.09);
+      --grid-line: rgba(90, 78, 209, 0.055);
+      --scanline: rgba(20, 25, 40, 0.018);
+      --spot: rgba(90, 78, 209, 0.10);
+      --vignette: rgba(20, 24, 40, 0.05);
+      --banner: linear-gradient(118deg, #191431 0%, #24194d 48%, #0a3942 100%);
+      --shadow-soft: 0 1px 2px rgba(22, 26, 38, 0.04), 0 10px 30px rgba(22, 26, 38, 0.06);
+      --shadow-lift: 0 18px 40px rgba(36, 27, 84, 0.13), 0 0 0 1px rgba(90, 78, 209, 0.05);
+      --shadow: 0 26px 70px rgba(22, 26, 38, 0.22);
     }
 
     html.low-graphics *,
-    html.low-graphics *::before,
-    html.low-graphics *::after {
-      animation: none !important;
-      transition: none !important;
-      background-image: none !important;
-      box-shadow: none !important;
-      text-shadow: none !important;
-      filter: none !important;
-      -webkit-backdrop-filter: none !important;
-      backdrop-filter: none !important;
-      scroll-behavior: auto !important;
-    }
 
     html.low-graphics body {
-      background: var(--bg);
-    }
 
-    html.low-graphics .site-bg,
-    html.low-graphics .boot-grid,
-    html.low-graphics .boot-glow,
-    html.low-graphics .boot-scan,
-    html.low-graphics .boot-bar-sheen,
-    html.low-graphics .boot-ring,
-    html.low-graphics .boot-spark,
-    html.low-graphics .boot-tag,
-    html.low-graphics .drop-rings,
-    html.low-graphics .seal-ring,
-    html.low-graphics .caret,
-    html.low-graphics .privacy-banner::before,
-    html.low-graphics .privacy-banner::after {
-      display: none !important;
-    }
+      html.low-graphics .site-bg,
 
-    html.low-graphics .boot-screen {
-      background: var(--bg) !important;
-    }
+      html.low-graphics .boot-screen {
 
-    html.low-graphics .boot-panel,
-    html.low-graphics .panel,
-    html.low-graphics .start-card,
-    html.low-graphics .result-card,
-    html.low-graphics .legal-card,
-    html.low-graphics .mode-card,
-    html.low-graphics .lang-menu,
-    html.low-graphics .toast {
-      background: var(--surface) !important;
-      border-color: var(--line) !important;
-    }
+        html.low-graphics .boot-panel,
 
-    html.low-graphics .topbar {
-      background: var(--topbar-bg) !important;
-    }
+        html.low-graphics .topbar {
 
-    html.low-graphics .start-card::before,
-    html.low-graphics .result-card::before,
-    html.low-graphics .legal-card::before,
-    html.low-graphics .mode-card::before,
-    html.low-graphics .panel::before,
-    html.low-graphics .feature::before,
-    html.low-graphics .hero::before {
-      display: none !important;
-    }
+          html.low-graphics .start-card::before,
 
-    html.low-graphics .gradient-text {
-      color: var(--accent) !important;
-      -webkit-text-fill-color: currentColor !important;
-      background: none !important;
-    }
+          html.low-graphics .gradient-text {
 
-    html.low-graphics .brand-mark,
-    html.low-graphics .boot-logo,
-    html.low-graphics .drop-icon,
-    html.low-graphics .btn.primary,
-    html.low-graphics .progress-fill,
-    html.low-graphics .boot-bar span {
-      background-color: var(--accent) !important;
-      background-image: none !important;
-      color: #fff !important;
-    }
+            html.low-graphics .brand-mark,
 
-    html.low-graphics .btn.primary {
-      border-color: transparent !important;
-    }
+            html.low-graphics .btn.primary {
 
-    html.low-graphics .drop-icon {
-      border-color: transparent !important;
-    }
+              html.low-graphics .drop-icon {
 
-    html.low-graphics .btn.primary:disabled {
-      background-color: var(--line) !important;
-      color: var(--faint) !important;
-    }
+                html.low-graphics .btn.primary:disabled {
 
-    html.low-graphics .progress-fill,
-    html.low-graphics .boot-bar span {
-      background-color: var(--accent-2) !important;
-    }
+                  html.low-graphics .progress-fill,
 
-    html.low-graphics .privacy-banner {
-      background-color: var(--banner) !important;
-      border-color: rgba(255, 255, 255, 0.12) !important;
-    }
+                  html.low-graphics .privacy-banner {
 
-    html.low-graphics .dropzone,
-    html.low-graphics .candidate-row,
-    html.low-graphics .password-box,
-    html.low-graphics .legal-check,
-    html.low-graphics .mode-option,
-    html.low-graphics .mode-faster,
-    html.low-graphics .start-file,
-    html.low-graphics .lang-option,
-    html.low-graphics .feature-icon,
-    html.low-graphics .start-icon,
-    html.low-graphics .result-icon,
-    html.low-graphics .mode-icon,
-    html.low-graphics .mode-option-icon,
-    html.low-graphics .how-num {
-      background-color: var(--surface-2) !important;
-      background-image: none !important;
-    }
+                    html.low-graphics .dropzone,
+                    html.low-graphics .candidate-row,
+                    html.low-graphics .password-box,
+                    html.low-graphics .legal-check,
+                    html.low-graphics .mode-option,
+                    html.low-graphics .mode-faster,
+                    html.low-graphics .start-file,
+                    html.low-graphics .lang-option,
+                    html.low-graphics .feature-icon,
+                    html.low-graphics .start-icon,
+                    html.low-graphics .result-icon,
+                    html.low-graphics .mode-icon,
+                    html.low-graphics .mode-option-icon,
+                    html.low-graphics .how-num {
+                      background-color: var(--surface-2) !important;
+                      background-image: none !important;
+                    }
 
-    html.low-graphics .dropzone:hover,
-    html.low-graphics .dropzone:focus-visible,
-    html.low-graphics .dropzone.is-drag {
-      background-color: var(--surface-2) !important;
-      box-shadow: none !important;
-    }
+                    html.low-graphics .dropzone:hover,
+                    html.low-graphics .dropzone:focus-visible,
+                    html.low-graphics .dropzone.is-drag {
+                      background-color: var(--surface-2) !important;
+                      box-shadow: none !important;
+                    }
 
-    html.low-graphics .feature:hover,
-    html.low-graphics .feature:hover .feature-icon,
-    html.low-graphics .how-step:hover .how-num,
-    html.low-graphics .btn:hover,
-    html.low-graphics .btn:active,
-    html.low-graphics .theme-toggle:hover,
-    html.low-graphics .theme-toggle:active,
-    html.low-graphics .lang-toggle:active,
-    html.low-graphics .graphics-toggle:active {
-      transform: none !important;
-    }
+                    html.low-graphics .feature:hover,
+                    html.low-graphics .feature:hover .feature-icon,
+                    html.low-graphics .how-step:hover .how-num,
+                    html.low-graphics .btn:hover,
+                    html.low-graphics .btn:active,
+                    html.low-graphics .theme-toggle:hover,
+                    html.low-graphics .theme-toggle:active,
+                    html.low-graphics .lang-toggle:active,
+                    html.low-graphics .graphics-toggle:active {
+                      transform: none !important;
+                    }
 
-    html.low-graphics .mode-option.is-selected {
-      background-color: var(--accent-softer) !important;
-      border-color: var(--accent) !important;
-    }
+                    html.low-graphics .mode-option.is-selected {
+                      background-color: var(--accent-softer) !important;
+                      border-color: var(--accent) !important;
+                    }
 
-    html.low-graphics .mode-option.is-selected .mode-option-icon {
-      background-color: var(--accent-soft) !important;
-      border-color: var(--accent) !important;
-      color: var(--accent) !important;
-    }
+                    html.low-graphics .mode-option.is-selected .mode-option-icon {
+                      background-color: var(--accent-soft) !important;
+                      border-color: var(--accent) !important;
+                      color: var(--accent) !important;
+                    }
 
-    html.low-graphics .mode-radio::after,
-    html.low-graphics .mode-option.is-selected .mode-radio::after {
-      box-shadow: none !important;
-    }
+                    @media (prefers-reduced-motion: reduce) {
+                      html {
+                        scroll-behavior: auto;
+                      }
 
-    html.low-graphics .reveal {
-      opacity: 1 !important;
-      transform: none !important;
-      filter: none !important;
-    }
+                      *,
+                      *::before,
+                      *::after {
+                        animation-duration: 0.001ms !important;
+                        animation-iteration-count: 1 !important;
+                        transition-duration: 0.001ms !important;
+                        scroll-behavior: auto !important;
+                      }
 
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
+                      .boot-bar span {
+                        transform: none;
+                        transition: none !important;
+                      }
 
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.001ms !important;
-        scroll-behavior: auto !important;
-      }
+                      .boot-bar-sheen,
+                      .boot-scan,
+                      .boot-spark {
+                        display: none;
+                      }
 
-      .boot-bar span {
-        transform: none;
-        transition: none !important;
-      }
+                      .boot-ring-a,
+                      .boot-ring-b,
+                      .boot-glow,
+                      .boot-logo {
+                        animation: none !important;
+                      }
 
-      .boot-bar-sheen,
-      .boot-scan,
-      .boot-spark {
-        display: none;
-      }
+                      .orb,
+                      .bg-grid,
+                      .scanlines {
+                        display: none;
+                      }
 
-      .boot-ring-a,
-      .boot-ring-b,
-      .boot-glow,
-      .boot-logo {
-        animation: none !important;
-      }
+                      .reveal {
+                        opacity: 1;
+                        transform: none;
+                        filter: none;
+                      }
 
-      .orb,
-      .bg-grid,
-      .scanlines {
-        display: none;
-      }
-
-      .reveal {
-        opacity: 1;
-        transform: none;
-        filter: none;
-      }
-
-      .caret {
-        opacity: 1;
-      }
-    }
+                      .caret {
+                        opacity: 1;
+                      }
+                    }
   </style>
 </head>
 
@@ -4111,52 +3711,7 @@
     <span class="orb orb-c"></span>
   </div>
 
-  <div id="bootScreen" class="boot-screen" role="status" aria-live="polite" aria-label="Loading Archiv C4rack"
-    data-i18n-aria="bootAria">
-    <div class="boot-grid" aria-hidden="true"></div>
-    <div class="boot-glow" aria-hidden="true"></div>
-    <div class="boot-panel">
-      <span class="boot-corner boot-corner-tl" aria-hidden="true"></span>
-      <span class="boot-corner boot-corner-tr" aria-hidden="true"></span>
-      <span class="boot-corner boot-corner-bl" aria-hidden="true"></span>
-      <span class="boot-corner boot-corner-br" aria-hidden="true"></span>
-      <span class="boot-scan" aria-hidden="true"></span>
-      <div class="boot-orbit" aria-hidden="true">
-        <span class="boot-ring boot-ring-a"></span>
-        <span class="boot-ring boot-ring-b"></span>
-        <span class="boot-ring boot-ring-c"></span>
-        <span class="boot-spark"></span>
-        <span class="boot-logo">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h4l1.7 2H18a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" />
-            <path d="M12 12.5v3M12 15.5a1.4 1.4 0 0 1-1.2-2.1 1.4 1.4 0 0 1 2.4 0A1.4 1.4 0 0 1 12 15.5Z" />
-          </svg>
-        </span>
-      </div>
-      <div class="boot-name">Archiv <b>C4rack</b></div>
-      <div class="boot-sub" data-i18n="bootSub">CRYPTO ENGINE</div>
-      <div class="boot-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
-        aria-hidden="true">
-        <span id="bootBarFill"></span>
-        <i class="boot-bar-sheen"></i>
-      </div>
-      <div class="boot-meta">
-        <span class="boot-status"><span id="bootStatus">Preparing engine …</span><i class="boot-caret"
-            aria-hidden="true"></i></span>
-        <span id="bootPercent" class="boot-percent" aria-hidden="true">0%</span>
-      </div>
-      <div class="boot-log" aria-hidden="true">
-        <span class="boot-log-row" id="bootLog1"><i></i><b data-i18n="bootLog1">Session</b></span>
-        <span class="boot-log-row" id="bootLog2"><i></i><b data-i18n="bootLog2">Crypto modules</b></span>
-        <span class="boot-log-row" id="bootLog3"><i></i><b data-i18n="bootLog3">Worker online</b></span>
-      </div>
-      <noscript>
-        <p class="boot-noscript" data-i18n="bootNoscript">This app requires JavaScript.</p>
-      </noscript>
-    </div>
-    <span class="boot-tag" aria-hidden="true">C4 · ENGINE</span>
-  </div>
+  <!-- Boot screen removed - Performance Mode optimized -->
 
   <main class="shell">
     <header class="topbar">
@@ -4179,17 +3734,6 @@
         <a href="#datenschutz" data-i18n="navPrivacy">Privacy</a>
       </nav>
       <div class="topbar-actions">
-        <button id="graphicsToggle" class="graphics-toggle" type="button" aria-pressed="false"
-          aria-label="Enable low graphics mode" title="Enable low graphics mode" data-i18n-aria="graphicsEnable"
-          data-i18n-title="graphicsEnable">
-          <svg class="icon-gauge" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 18a8 8 0 1 1 16 0" />
-            <path d="m12 14 3.6-3.2" />
-            <circle cx="12" cy="14" r="1.3" />
-          </svg>
-          <span class="graphics-label" data-i18n="graphicsShort">Lite</span>
-        </button>
         <div class="lang-picker" id="langPicker">
           <button id="langBtn" class="lang-toggle" type="button" aria-haspopup="menu" aria-expanded="false"
             aria-label="Change language" title="Language" data-i18n-aria="langAria" data-i18n-title="langTitle">
@@ -4599,77 +4143,6 @@
         <button id="resultNewFileBtn" class="btn" type="button" data-i18n="resultNewFile">New file</button>
       </div>
       <div id="copyFeedback" class="copy-feedback" role="status" aria-live="polite"></div>
-    </div>
-  </div>
-
-  <div id="modeOverlay" class="mode-overlay" hidden>
-    <div class="mode-card" role="dialog" aria-modal="true" aria-labelledby="modeTitle" aria-describedby="modeDesc">
-      <div class="mode-head">
-        <span class="mode-icon" aria-hidden="true">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-            stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="13" rx="2" />
-            <path d="M8 21h8M12 17v4" />
-            <path d="m8.5 10 1.8 1.8 4.5-4.3" />
-          </svg>
-        </span>
-        <div class="mode-head-copy">
-          <h2 id="modeTitle" class="mode-title" data-i18n="modeTitle">Choose display mode</h2>
-          <p id="modeDesc" class="mode-desc" data-i18n="modeDesc">How powerful is your device? You can change the mode
-            at any time in the header.</p>
-        </div>
-      </div>
-
-      <div class="mode-options" role="radiogroup" aria-labelledby="modeTitle">
-        <label class="mode-option is-selected" data-mode="normal">
-          <input class="mode-input" type="radio" name="graphicsMode" value="normal" checked>
-          <span class="mode-option-icon" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" />
-              <circle cx="12" cy="12" r="3.4" />
-            </svg>
-          </span>
-          <span class="mode-option-body">
-            <strong data-i18n="modeNormalTitle">Normal mode</strong>
-            <span data-i18n="modeNormalDesc">Animations, gradients, and full visual effects.</span>
-          </span>
-          <span class="mode-radio" aria-hidden="true"></span>
-        </label>
-
-        <label class="mode-option" data-mode="low">
-          <input class="mode-input" type="radio" name="graphicsMode" value="low">
-          <span class="mode-option-icon" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 18a8 8 0 1 1 16 0" />
-              <path d="m12 14 3.6-3.2" />
-              <circle cx="12" cy="14" r="1.3" />
-            </svg>
-          </span>
-          <span class="mode-option-body">
-            <span class="mode-option-head">
-              <strong data-i18n="modeLowTitle">Low graphics mode</strong>
-              <span class="mode-badge" data-i18n="modeRecommended">Recommended for weaker devices</span>
-            </span>
-            <span data-i18n="modeLowDesc">No animations or gradients. Flat colors and a simple background.</span>
-          </span>
-          <span class="mode-radio" aria-hidden="true"></span>
-        </label>
-      </div>
-
-      <p class="mode-faster">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m13 2-8 12h7l-1 8 8-12h-7l1-8Z" />
-        </svg>
-        <span data-i18n="modeFaster">Want your password faster? Low graphics mode also frees up processing power for the
-          search.</span>
-      </p>
-
-      <button id="modeContinue" class="btn primary mode-continue" type="button"
-        data-i18n="modeContinue">Continue</button>
-      <p class="mode-hint" data-i18n="modeHint">You can switch modes at any time with one click in the header.</p>
     </div>
   </div>
 
@@ -5186,13 +4659,20 @@ const TOP_PASSWORDS = [
   'sommer2026', 'winter2026', 'urlaub2026', 'password1', 'password123', 'admin123',
   '1q2w3e4r', 'q1w2e3r4', '1qaz2wsx', 'qazwsx', 'asdfgh', 'zxcvbnm', 'qwertyuiop',
   '123123', '123321', '654321', '666666', '777777', '888888', '999999', '121212',
-  '112233', '12344321', '987654321', '1234567890', 'abc12345', 'test123', 'test1234'
+  '112233', '12344321', '987654321', '1234567890', 'abc12345', 'test123', 'test1234',
+  'pass', 'pass123', 'pass1234', 'p@ss', 'p@ssw0rd', 'admin1234',
+  'root123', 'user123', 'test1234', 'welcome1', 'welcome123', 'qwerty123',
+  'qwerty1234', 'qwertz123', 'asdf1234', 'zxcvbnm123', '1q2w3e4r5t',
+  'yhghjkm', '123qwe', 'qazwsx', ' Mou', 'test', 'testing', 'test1234',
+  'passw0rd', 'passwort1', 'passwort123', 'passwort1234', 'geheim1234',
+  'geheim12345', 'admin12345', 'root1234', 'user1234', 'test12345'
 ];
 
 const DICT_SUFFIXES = [
   '', '1', '2', '3', '7', '9', '12', '21', '69', '99', '123', '1234', '12345',
   '123456', '0', '01', '007', '!', '!!', '!1', '?', '@', '#', '$', '2023',
-  '2024', '2025', '2026', '2025!', '2026!'
+  '2024', '2025', '2026', '2025!', '2026!', '1234567', '2022', '2021', '2020',
+  '!123', '!?', '@123', '#123', '$123'
 ];
 
 function capitalize(value) {
@@ -5918,8 +5398,8 @@ function analyzeRar5(buffer, fileName) {
   return {
     meta: meta,
     verifier: (password) => verifyRar5Password(password, selectedInfo),
-    batchSize: 8,
-    yieldInterval: 70
+    batchSize: 16,
+    yieldInterval: 10
   };
 }
 
@@ -6605,8 +6085,8 @@ function analyze7z(buffer, fileName) {
   return {
     meta,
     verifier: (password) => verify7zPassword(password, context),
-    batchSize: 2,
-    yieldInterval: 120
+    batchSize: 8,
+    yieldInterval: 15
   };
 }
 
@@ -7107,8 +6587,8 @@ async function runCracker(buffer, fileName) {
   const dictionary = buildDictionaryCandidates(nameCandidates, seen);
 
   if (typeof parsed.verifier === 'function') {
-    const batchSize = parsed.batchSize || 2;
-    const interval = parsed.yieldInterval || 90;
+    const batchSize = parsed.batchSize || 32;
+    const interval = parsed.yieldInterval || 5;
     if (await runAsyncWordStage(1, 'Schnelltest', 'Dateiname, Klassiker, PINs und Jahreszahlen', quick, parsed.verifier, batchSize, interval)) return;
     if (await runAsyncWordStage(2, 'Wörterbuch', 'Integrierte Wortliste mit typischen Varianten', dictionary, parsed.verifier, batchSize, interval)) return;
     await runAsyncBruteStage(parsed.verifier, batchSize, interval);
@@ -9468,13 +8948,12 @@ self.onmessage = function (event) {
 
       const $ = (id) => document.getElementById(id);
       const dom = {
-        bootScreen: $('bootScreen'),
-        bootBarFill: $('bootBarFill'),
-        bootStatus: $('bootStatus'),
-        bootPercent: $('bootPercent'),
-        bootLog1: $('bootLog1'),
-        bootLog2: $('bootLog2'),
-        bootLog3: $('bootLog3'),
+        bootBarFill: null,
+        bootStatus: null,
+        bootPercent: null,
+        bootLog1: null,
+        bootLog2: null,
+        bootLog3: null,
         idleView: $('idleView'),
         workView: $('workView'),
         messageView: $('messageView'),
@@ -9518,10 +8997,7 @@ self.onmessage = function (event) {
         legalAccept: $('legalAccept'),
         legalContinue: $('legalContinue'),
         legalOpenBtn: $('legalOpenBtn'),
-        modeOverlay: $('modeOverlay'),
-        modeContinue: $('modeContinue'),
         themeToggle: $('themeToggle'),
-        graphicsToggle: $('graphicsToggle'),
         langPicker: $('langPicker'),
         langBtn: $('langBtn'),
         langMenu: $('langMenu'),
@@ -9552,7 +9028,6 @@ self.onmessage = function (event) {
       let bootDismissed = false;
       let startActive = false;
       let legalActive = false;
-      let modeActive = false;
       let legalAccepted = false;
       let dragDepth = 0;
       let graphicsMode = 'normal';
@@ -9827,8 +9302,12 @@ self.onmessage = function (event) {
       }
 
       function syncScrollLock() {
-        const locked = legalActive || startActive || modeActive || !dom.resultOverlay.hidden;
+        const locked = legalActive || startActive || !dom.resultOverlay.hidden;
         document.body.classList.toggle('overlay-open', locked);
+      }
+
+      function scrollBehavior() {
+        return prefersReducedMotion() ? 'auto' : 'smooth';
       }
 
       /* ---------- Appearance ---------- */
@@ -9856,29 +9335,10 @@ self.onmessage = function (event) {
             window.localStorage.setItem(THEME_KEY, next);
           } catch (_) { /* ignore */ }
         }
-        window.setTimeout(() => root.classList.remove('theme-anim'), prefersReducedMotion() || lowGraphicsActive() ? 0 : 420);
+        window.setTimeout(() => root.classList.remove('theme-anim'), prefersReducedMotion() ? 0 : 420);
       }
 
-      function lowGraphicsActive() {
-        return graphicsMode === 'low';
-      }
-
-      function prefersLessMotion() {
-        return lowGraphicsActive() || prefersReducedMotion();
-      }
-
-      function scrollBehavior() {
-        return prefersLessMotion() ? 'auto' : 'smooth';
-      }
-
-      function updateGraphicsToggle() {
-        if (!dom.graphicsToggle) return;
-        const low = lowGraphicsActive();
-        const label = t(low ? 'graphicsDisable' : 'graphicsEnable');
-        dom.graphicsToggle.setAttribute('aria-pressed', String(low));
-        dom.graphicsToggle.setAttribute('aria-label', label);
-        dom.graphicsToggle.title = label;
-      }
+      /* ---------- Appearance: end ---------- */
 
       function revealAllSections() {
         document.querySelectorAll('[data-reveal]').forEach((element) => {
@@ -9886,148 +9346,20 @@ self.onmessage = function (event) {
         });
       }
 
-      function applyGraphicsMode(mode, options) {
-        const next = mode === 'low' ? 'low' : 'normal';
-        const low = next === 'low';
-        const changed = next !== graphicsMode;
-        graphicsMode = next;
-        root.classList.toggle('low-graphics', low);
-        root.dataset.graphics = next;
-        if (low) {
-          root.classList.remove('theme-anim');
-          revealAllSections();
-        }
-        updateGraphicsToggle();
-        if (options && options.toast && (changed || options.force)) {
-          showToast(t(low ? 'graphicsOnToast' : 'graphicsOffToast'));
-        }
-      }
-
       /* ---------- Startup ---------- */
 
-      const BOOT_STEPS = [
-        { key: 'bootStatus0', fraction: 0 },
-        { key: 'bootStatus1', fraction: 0.34 },
-        { key: 'bootStatus2', fraction: 0.68 },
-        { key: 'bootStatus3', fraction: 1 }
-      ];
+      const BOOT_STEPS = [];
 
-      function setBootStep(index) {
-        const step = BOOT_STEPS[index];
-        if (!step) return;
-        bootStepIndex = index;
-        if (dom.bootStatus) dom.bootStatus.textContent = t(step.key);
-        if (dom.bootPercent) dom.bootPercent.textContent = formatPercent(step.fraction);
-        if (dom.bootBarFill) dom.bootBarFill.style.width = `${step.fraction * 100}%`;
-        [dom.bootLog1, dom.bootLog2, dom.bootLog3].forEach((row, rowIndex) => {
-          if (row) row.classList.toggle('is-done', rowIndex < index);
-        });
-      }
+      function setBootStep(index) { return; }
 
       function startBootSequence() {
-        setBootStep(0);
-        if (prefersReducedMotion()) {
-          setBootStep(BOOT_STEPS.length - 1);
-          window.setTimeout(finishBoot, 160);
-          return;
-        }
-        BOOT_STEPS.forEach((_, index) => {
-          if (index === 0) return;
-          window.setTimeout(() => setBootStep(index), index * 250);
-        });
-        window.setTimeout(finishBoot, 1000);
+        // No loading screen - instant boot
+        finishBoot();
       }
 
       function finishBoot() {
-        if (bootDismissed) return;
-        bootDismissed = true;
-        dom.bootScreen.classList.add('is-done');
-        window.setTimeout(() => {
-          dom.bootScreen.hidden = true;
-          document.body.classList.remove('is-booting');
-          document.body.classList.add('is-ready');
-          openModePrompt();
-        }, prefersReducedMotion() ? 0 : 240);
-      }
-
-      /* ---------- Display mode prompt ---------- */
-
-      function modeInputs() {
-        return dom.modeOverlay
-          ? Array.from(dom.modeOverlay.querySelectorAll('input[name="graphicsMode"]'))
-          : [];
-      }
-
-      function syncModeSelection() {
-        if (!dom.modeOverlay) return;
-        dom.modeOverlay.querySelectorAll('.mode-option').forEach((option) => {
-          const input = option.querySelector('input[name="graphicsMode"]');
-          option.classList.toggle('is-selected', Boolean(input && input.checked));
-        });
-      }
-
-      function resetModeChoice() {
-        const inputs = modeInputs();
-        inputs.forEach((input) => {
-          input.checked = input.value === 'normal';
-        });
-        syncModeSelection();
-      }
-
-      function openModePrompt() {
-        if (!dom.modeOverlay) return;
-        resetModeChoice();
-        modeActive = true;
-        dom.modeOverlay.hidden = false;
-        syncScrollLock();
-        requestAnimationFrame(() => {
-          dom.modeOverlay.classList.add('open');
-          window.setTimeout(() => {
-            if (!modeActive) return;
-            const selected = dom.modeOverlay.querySelector('input[name="graphicsMode"]:checked');
-            (selected || dom.modeContinue).focus({ preventScroll: true });
-          }, prefersReducedMotion() ? 0 : 220);
-        });
-      }
-
-      function closeModePrompt() {
-        if (!dom.modeOverlay) return;
-        modeActive = false;
-        dom.modeOverlay.classList.remove('open');
-        dom.modeOverlay.hidden = true;
-        syncScrollLock();
-      }
-
-      function confirmMode() {
-        if (!modeActive) return;
-        const selected = dom.modeOverlay.querySelector('input[name="graphicsMode"]:checked');
-        const chosen = selected && selected.value === 'low' ? 'low' : 'normal';
-        applyGraphicsMode(chosen, { force: false });
-        closeModePrompt();
-        if (!legalAccepted) {
-          openLegal();
-        } else if (dom.dropzone) {
-          dom.dropzone.focus({ preventScroll: true });
-        }
-      }
-
-      function trapModeFocus(event) {
-        if (!dom.modeOverlay) return;
-        const focusable = Array.from(dom.modeOverlay.querySelectorAll('input[name="graphicsMode"], #modeContinue'))
-          .filter((element) => !element.disabled);
-        if (!focusable.length) return;
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        const active = document.activeElement;
-        if (event.shiftKey) {
-          if (active === first || !dom.modeOverlay.contains(active)) {
-            event.preventDefault();
-            last.focus();
-          }
-        } else if (active === last || !dom.modeOverlay.contains(active)) {
-          event.preventDefault();
-          first.focus();
-        }
+        document.body.classList.remove('is-booting');
+        document.body.classList.add('is-ready');
       }
 
       /* ---------- Legal notice ---------- */
@@ -10282,13 +9614,8 @@ self.onmessage = function (event) {
         renderStats();
         renderResult();
         if (messageState) renderMessage();
-        if (!bootDismissed && bootStepIndex >= 0 && dom.bootStatus && dom.bootPercent) {
-          dom.bootStatus.textContent = t(BOOT_STEPS[bootStepIndex].key);
-          dom.bootPercent.textContent = formatPercent(BOOT_STEPS[bootStepIndex].fraction);
-        }
         refreshLegalButton();
         updateLanguagePicker();
-        updateGraphicsToggle();
         syncThemeToggle();
       }
 
@@ -10392,7 +9719,7 @@ self.onmessage = function (event) {
           showToast(t('toastLegalFirst'));
           return;
         }
-        if (startActive || modeActive) return;
+        if (startActive) return;
         closeOverlay(true);
         openStart(file);
       }
@@ -10659,7 +9986,7 @@ self.onmessage = function (event) {
           let nextY = 50;
 
           element.addEventListener('pointermove', (event) => {
-            if (lowGraphicsActive()) return;
+            if (prefersReducedMotion()) return;
             const rect = element.getBoundingClientRect();
             if (!rect.width || !rect.height) return;
             nextX = ((event.clientX - rect.left) / rect.width) * 100;
@@ -10762,19 +10089,6 @@ self.onmessage = function (event) {
         });
       }
 
-      if (dom.graphicsToggle) {
-        dom.graphicsToggle.addEventListener('click', () => {
-          applyGraphicsMode(lowGraphicsActive() ? 'normal' : 'low', { toast: true, force: true });
-        });
-      }
-
-      if (dom.modeOverlay) {
-        modeInputs().forEach((input) => {
-          input.addEventListener('change', syncModeSelection);
-        });
-        dom.modeContinue.addEventListener('click', confirmMode);
-      }
-
       dom.legalOpenBtn.addEventListener('click', openLegal);
       dom.legalContinue.addEventListener('click', closeLegal);
       dom.legalAccept.addEventListener('change', () => {
@@ -10782,14 +10096,6 @@ self.onmessage = function (event) {
       });
 
       window.addEventListener('keydown', (event) => {
-        if (modeActive) {
-          if (event.key === 'Tab') {
-            trapModeFocus(event);
-            return;
-          }
-          if (event.key === 'Escape') event.preventDefault();
-          return;
-        }
         if (event.key === 'Escape' && dom.langMenu && !dom.langMenu.hidden) {
           closeLangMenu(true);
           return;
@@ -10816,7 +10122,7 @@ self.onmessage = function (event) {
       window.addEventListener('dragenter', (event) => {
         if (!isFileDrag(event)) return;
         event.preventDefault();
-        if (legalActive || startActive || modeActive) return;
+        if (legalActive || startActive) return;
         dragDepth++;
         document.body.classList.add('is-dragging');
         dom.dropzone.classList.add('is-drag');
@@ -10847,7 +10153,7 @@ self.onmessage = function (event) {
           showToast(t('toastLegalFirst'));
           return;
         }
-        if (startActive || modeActive) return;
+        if (startActive) return;
         const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
         if (file) requestCrack(file);
       });
